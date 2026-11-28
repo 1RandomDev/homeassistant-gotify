@@ -1,1 +1,13 @@
-__pycache__
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Interne samenwerkingsafspraken voor de agent - lokaal houden, niet publiek
+AGENTS.md
+
+# Lokale instellingen van agent-extensies - machinegebonden, niet publiek
+.claude/
+.deepcode/
