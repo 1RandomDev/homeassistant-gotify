@@ -75,3 +75,5 @@ action:
 
 ### License
 The whole project is under the [GPL-3 license](https://www.gnu.org/licenses/gpl-3.0.html).
+
+The icon in `custom_components/gotify/brand` is based on the [Gotify logo](https://github.com/gotify/logo), which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was cropped and resized. The original Go gopher was designed by [Renee French](https://reneefrench.blogspot.com/).
