@@ -1,0 +1,62 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Add Gotify server",
+                "data": {
+                    "name": "Name",
+                    "url": "URL",
+                    "token": "Application token",
+                    "verify_ssl": "Verify SSL certificate",
+                    "msg_blacklist": "Message blacklist"
+                },
+                "data_description": {
+                    "name": "Determines the name of the action, e.g. \"My Gotify\" becomes notify.my_gotify.",
+                    "url": "Address of the Gotify server, including the protocol and, if needed, the port.",
+                    "token": "Token of an application created in the Gotify web interface. Client tokens don't work.",
+                    "verify_ssl": "Disable this if the server uses a self-signed certificate.",
+                    "msg_blacklist": "Messages are discarded if their text equals one of these entries."
+                }
+            },
+            "reconfigure": {
+                "title": "Change Gotify server",
+                "description": "Changing the name also changes the name of the action. Automations using the old name have to be adjusted.",
+                "data": {
+                    "name": "Name",
+                    "url": "URL",
+                    "token": "Application token",
+                    "verify_ssl": "Verify SSL certificate",
+                    "msg_blacklist": "Message blacklist"
+                },
+                "data_description": {
+                    "name": "Determines the name of the action, e.g. \"My Gotify\" becomes notify.my_gotify.",
+                    "url": "Address of the Gotify server, including the protocol and, if needed, the port.",
+                    "token": "Token of an application created in the Gotify web interface. Client tokens don't work.",
+                    "verify_ssl": "Disable this if the server uses a self-signed certificate.",
+                    "msg_blacklist": "Messages are discarded if their text equals one of these entries."
+                }
+            }
+        },
+        "error": {
+            "invalid_name": "The name must contain at least one letter or digit.",
+            "name_exists": "A notify action with this name already exists, or a server configured in YAML uses it.",
+            "invalid_url": "Invalid URL.",
+            "redirected": "The server redirects to a different address. Enter the final URL, for example with https instead of http.",
+            "invalid_auth": "The server rejected the application token.",
+            "client_token": "This is a client token. Create an application in Gotify and use its token instead.",
+            "ssl_error": "The SSL certificate could not be verified.",
+            "cannot_connect": "No Gotify server could be reached at this URL.",
+            "unknown": "Unexpected error, see the log for details."
+        },
+        "abort": {
+            "managed_in_yaml": "This server is configured in YAML. Change it in configuration.yaml and restart Home Assistant.",
+            "already_configured": "This application is already configured.",
+            "reconfigure_successful": "The server was changed successfully."
+        }
+    },
+    "exceptions": {
+        "name_exists": {
+            "message": "The action {action} is already used by another server or integration. Use a different name."
+        }
+    }
+}

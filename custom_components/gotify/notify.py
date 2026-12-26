@@ -5,7 +5,6 @@ import voluptuous as vol
 from homeassistant.const import (
     CONF_URL,
     CONF_TOKEN,
-    CONF_VERIFY_SSL,
 )
 import homeassistant.helpers.config_validation as cv
 from homeassistant.components.notify import (
@@ -28,14 +27,20 @@ PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend({vol.Required(CONF_URL): cv.url, vol.Re
 _LOGGER = logging.getLogger(__name__)
 
 def get_service(hass, config, discovery_info=None):
-    url = config.get(CONF_URL)
-    token = config.get(CONF_TOKEN)
-    verify_ssl = config.get(CONF_VERIFY_SSL, True)
-    msg_blacklist = config.get('msg_blacklist', [])
+    # Servers configured in YAML are set up by their config entry, see __init__.py.
+    # Returning None would be logged as an error.
+    return YamlPlaceholderService()
 
-    _LOGGER.info('Service created')
 
-    return HassAgentNotificationService(hass, url, token, verify_ssl, msg_blacklist)
+class YamlPlaceholderService(BaseNotificationService):
+    async def async_setup(self, hass, service_name, target_service_name_prefix):
+        pass
+
+    async def async_register_services(self):
+        pass
+
+    async def async_unregister_services(self):
+        pass
 
 
 class HassAgentNotificationService(BaseNotificationService):

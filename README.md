@@ -9,7 +9,13 @@ You can easily install and update the integration using [HACS](https://hacs.xyz/
 If you want to install it manually just download the repository as zip and extract it into `<ha_config_dir>/custom_components/`.
 
 ### Configuration
-This integration exposes itself as a [notifications integration](https://www.home-assistant.io/integrations/notify/) and configured by adding the folowing snippet to the `configuration.yaml` file:
+This integration exposes itself as a [notifications integration](https://www.home-assistant.io/integrations/notify/). Servers can be configured in the UI, in YAML or both at the same time. Every server gets its own action named after it, e.g. `notify.my_gotify` for "my gotify", so each name can only be used once.
+
+#### UI
+Go to "Settings" > "Devices & services" > "Add integration" and search for "Gotify Notifications". Repeat this for every server or application you want to add. The settings can be changed later by selecting "Reconfigure" in the menu of the entry.
+
+#### YAML
+Add the following snippet to the `configuration.yaml` file and restart Home Assistant:
 ```yaml
 notify:
   - name: "my gotify"
@@ -20,6 +26,8 @@ notify:
     msg_blacklist:   # optional, discard message if the text equals one of this strings
       - TTS
 ```
+Servers configured in YAML are also listed in the UI, marked with "(YAML)", but can only be changed in the `configuration.yaml` file. If you delete such an entry in the UI, it is created again on the next restart. To remove the server permanently, remove it from the YAML configuration.
+
 Replace `<gotify_url>` and `<gotify_token>` with the url of your Gotify instance and the application token to be used.
 
 ### Usage
